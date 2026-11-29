@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="6"
+      fx:controller="br.cesupa.armazem.controller.FormularioProdutoController">
+    <GridPane hgap="8" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="comboTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Nome" GridPane.rowIndex="1"/>
+        <TextField fx:id="campoNome" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Descrição" GridPane.rowIndex="2"/>
+        <TextField fx:id="campoDescricao" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Preço unitário (R$)" GridPane.rowIndex="3"/>
+        <TextField fx:id="campoPreco" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Peso (kg)" GridPane.rowIndex="4"/>
+        <TextField fx:id="campoPeso" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Quantidade" GridPane.rowIndex="5"/>
+        <TextField fx:id="campoQuantidade" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Estoque mínimo" GridPane.rowIndex="6"/>
+        <TextField fx:id="campoMinimo" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label text="Separação (min/un.)" GridPane.rowIndex="7"/>
+        <TextField fx:id="campoTempo" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="painelPerecivel" hgap="8" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Validade" GridPane.rowIndex="0"/>
+        <DatePicker fx:id="campoValidade" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Conservação (°C)" GridPane.rowIndex="1"/>
+        <TextField fx:id="campoTemperatura" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="painelAlimento" hgap="8" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Categoria" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="comboCategoria" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="checkOrganico" text="Orgânico" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="painelBebida" hgap="8" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Volume (ml)" GridPane.rowIndex="0"/>
+        <TextField fx:id="campoVolume" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="checkAlcoolica" text="Alcoólica" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="painelEletronico" hgap="8" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Voltagem (V)" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="comboVoltagem" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Garantia (meses)" GridPane.rowIndex="1"/>
+        <TextField fx:id="campoGarantia" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+</VBox>

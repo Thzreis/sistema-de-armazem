@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.cesupa.armazem.controller.GerenteController">
+    <top>
+        <HBox styleClass="cabecalho">
+            <Label fx:id="rotuloUsuario" styleClass="titulo"/>
+            <Label fx:id="rotuloCapacidade"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Salvar alterações" onAction="#salvarAlteracoes" styleClass="botao-principal"/>
+            <Button text="Sair" onAction="#sair"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="abas" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Armazém">
+                <VBox alignment="TOP_CENTER">
+                    <padding><Insets topRightBottomLeft="20"/></padding>
+                    <VBox styleClass="cartao" maxWidth="460">
+                        <Label text="Dados do armazém" styleClass="subtitulo"/>
+                        <Label text="Nome"/>
+                        <TextField fx:id="campoNome"/>
+                        <Label text="Rua"/>
+                        <TextField fx:id="campoRua"/>
+                        <Label text="Número"/>
+                        <TextField fx:id="campoNumero"/>
+                        <Label text="Cidade"/>
+                        <TextField fx:id="campoCidade"/>
+                        <Label text="Capacidade máxima (kg)"/>
+                        <TextField fx:id="campoCapacidade"/>
+                        <Button text="Registrar armazém" onAction="#salvarArmazem" styleClass="botao-principal"/>
+                    </VBox>
+                </VBox>
+            </Tab>
+            <Tab fx:id="abaProdutos" text="Produtos">
+                <HBox spacing="12">
+                    <padding><Insets topRightBottomLeft="12"/></padding>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="campoBusca" promptText="Buscar por nome"/>
+                            <CheckBox fx:id="checkSomenteAlertas" text="Somente alertas" onAction="#atualizarTabela"/>
+                            <Label fx:id="rotuloAlertas" styleClass="alerta"/>
+                            <Label text="Vencido" styleClass="legenda-vencido"/>
+                            <Label text="Estoque baixo" styleClass="legenda-estoque"/>
+                        </HBox>
+                        <TableView fx:id="tabelaProdutos" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colunaCodigo" text="Cód." prefWidth="45" sortable="false"/>
+                                <TableColumn fx:id="colunaTipo" text="Tipo" prefWidth="80"/>
+                                <TableColumn fx:id="colunaNome" text="Nome" prefWidth="150"/>
+                                <TableColumn fx:id="colunaPreco" text="Preço" prefWidth="90" sortable="false"/>
+                                <TableColumn fx:id="colunaEstoque" text="Estoque" prefWidth="70" sortable="false"/>
+                                <TableColumn fx:id="colunaMinimo" text="Mínimo" prefWidth="65" sortable="false"/>
+                                <TableColumn fx:id="colunaValidade" text="Validade" prefWidth="90" sortable="false"/>
+                                <TableColumn fx:id="colunaAlertas" text="Alertas" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                        <TextArea fx:id="areaDetalhes" editable="false" prefRowCount="7" minHeight="150"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Button text="Editar" onAction="#editarProduto"/>
+                            <Button text="Remover" onAction="#removerProduto"/>
+                            <TextField fx:id="campoReabastecer" promptText="Quantidade" prefWidth="95"/>
+                            <DatePicker fx:id="campoNovaValidade" promptText="Validade do lote" prefWidth="150"/>
+                            <Button text="Reabastecer" onAction="#reabastecerProduto"/>
+                        </HBox>
+                    </VBox>
+                    <ScrollPane fitToWidth="true" prefWidth="370" minWidth="370" hbarPolicy="NEVER">
+                        <VBox styleClass="cartao">
+                            <Label text="Cadastro de produto" styleClass="subtitulo"/>
+                            <fx:include fx:id="formulario" source="formulario-produto.fxml"/>
+                            <HBox spacing="8">
+                                <Button fx:id="botaoConfirmar" text="Adicionar produto"
+                                        onAction="#confirmarProduto" styleClass="botao-principal"/>
+                                <Button text="Limpar / cancelar" onAction="#cancelarEdicao"/>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

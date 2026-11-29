@@ -1,0 +1,10 @@
+target/
+bin/
+dados/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.class
+*.zip

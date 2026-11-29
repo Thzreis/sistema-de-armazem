@@ -1,0 +1,82 @@
+.root {
+    -fx-font-size: 13px;
+    -fx-accent: #1f5f8b;
+    -fx-focus-color: #1f5f8b;
+}
+
+.cabecalho {
+    -fx-background-color: #1c3144;
+    -fx-padding: 12 16;
+    -fx-alignment: center-left;
+    -fx-spacing: 16;
+}
+
+.cabecalho .label {
+    -fx-text-fill: white;
+}
+
+.titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.cartao {
+    -fx-background-color: white;
+    -fx-border-color: #d5dbe0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 16;
+    -fx-spacing: 10;
+}
+
+.botao-principal {
+    -fx-base: #1f5f8b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.total {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f5f8b;
+}
+
+.alerta {
+    -fx-text-fill: #b3261e;
+    -fx-font-weight: bold;
+}
+
+/* Destaques da RN04 */
+.table-row-cell:vencido {
+    -fx-background-color: #f4b6b0;
+}
+
+.table-row-cell:estoque-baixo {
+    -fx-background-color: #ffe3a3;
+}
+
+.table-row-cell:vencido .table-cell,
+.table-row-cell:estoque-baixo .table-cell {
+    -fx-text-fill: #222222;
+}
+
+.table-row-cell:selected:vencido,
+.table-row-cell:selected:estoque-baixo {
+    -fx-border-color: #1f5f8b;
+    -fx-border-width: 2;
+}
+
+.legenda-vencido {
+    -fx-background-color: #f4b6b0;
+    -fx-padding: 2 8;
+}
+
+.legenda-estoque {
+    -fx-background-color: #ffe3a3;
+    -fx-padding: 2 8;
+}
